@@ -1,132 +1,117 @@
-import React, { useState, useEffect } from "react";
-import { Menu, X, FileText } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Link } from "react-router-dom";
+import styles from "../CSS-Files/Portfolio.module.css";
+
+const RESUME_URL =
+  "https://drive.google.com/file/d/1oHWf3zINWeTvdUkgGs9f9VXHNSoew0-F/view?usp=sharing";
+
+const sections = [
+  ["hero", "Home"],
+  ["stack", "Stack"],
+  ["experience", "Experience"],
+  ["journey", "Chapters"],
+  ["services", "Services"],
+  ["contact", "Contact"],
+];
 
 const Nav = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
-  const RESUME_URL =
-    "https://drive.google.com/file/d/1oHWf3zINWeTvdUkgGs9f9VXHNSoew0-F/view?usp=sharing";
 
-  // Intersection Observer for active section tracking
   useEffect(() => {
-    const sections = document.querySelectorAll("section[id]");
+    if (typeof IntersectionObserver === "undefined") return undefined;
+    const observedSections = sections
+      .map(([id]) => document.getElementById(id))
+      .filter(Boolean);
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
         });
       },
-      { threshold: 0.3 },
+      { rootMargin: "-30% 0px -55% 0px" },
     );
 
-    sections.forEach((section) => observer.observe(section));
+    observedSections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
 
   const scrollToSection = (sectionId) => {
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+    const reducedMotion =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const behavior = reducedMotion
+      ? "auto"
+      : "smooth";
+    document.getElementById(sectionId)?.scrollIntoView({ behavior });
     setIsMenuOpen(false);
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-gray-900/80 backdrop-blur-md border-b border-gray-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center py-4">
-          <Link
-            to="/"
-            className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-zinc-400 bg-clip-text text-transparent"
-          >
-            db media
-          </Link>
+    <nav
+      className={styles.nav}
+      aria-label="Main navigation"
+      onKeyDown={(event) => {
+        if (event.key === "Escape") setIsMenuOpen(false);
+      }}
+    >
+      <Link
+        to="/"
+        className={styles.brand}
+        aria-label="Dany Binu home"
+        onClick={(event) => {
+          if (window.location.pathname !== "/") return;
+          event.preventDefault();
+          scrollToSection("hero");
+        }}
+      >
+        <span className={styles.brandOrb} aria-hidden="true" data-anime-logo>
+          db
+        </span>
+        <span className={styles.brandWord}>db<span>.</span></span>
+      </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex space-x-8">
-            {[
-              "hero",
-              "about",
-              "services",
-              "skills",
-              // "scale-generator",
-              "contact",
-            ].map((section) => (
-              <button
-                key={section}
-                onClick={() => scrollToSection(section)}
-                className={`capitalize transition-all duration-300 text-white hover:text-blue-400 ${
-                  activeSection === section
-                    ? "text-blue-400 border-b-2 border-blue-400"
-                    : ""
-                }`}
-              >
-                {section === "hero" ? "Home" : section.replace("-", " ")}
-              </button>
-            ))}
-          </div>
-
-          {/* Resume Button - Desktop */}
-          <div className="hidden md:block">
-            <a
-              href={RESUME_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-500 to-blue-500 rounded-full hover:from-blue-600 hover:to-blue-700 transition-all duration-300 transform hover:scale-105 text-sm"
-            >
-              <FileText className="w-4 h-4" />
-              Resume
-            </a>
-          </div>
-
-          {/* Mobile Menu Button */}
+      <div
+        id="primary-navigation"
+        className={`${styles.navLinks} ${isMenuOpen ? styles.navLinksOpen : ""}`}
+      >
+        {sections.map(([id, label]) => (
           <button
-            className="md:hidden"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            key={id}
+            type="button"
+            data-anime-hover
+            onClick={() => scrollToSection(id)}
+            className={`${styles.navLink} ${activeSection === id ? styles.active : ""}`}
+            aria-current={activeSection === id ? "location" : undefined}
           >
-            {isMenuOpen ? (
-              <X className="w-6 h-6 text-white" />
-            ) : (
-              <Menu className="w-6 h-6 text-white" />
-            )}
+            {label}
           </button>
-        </div>
+        ))}
       </div>
 
-      {/* Mobile Navigation */}
-      {isMenuOpen && (
-        <div className="md:hidden bg-gray-800 border-t border-gray-700 text-white">
-          <div className="px-4 py-2">
-            {[
-              "hero",
-              "about",
-              "services",
-              "skills",
-              // "scale-generator",
-              "contact",
-            ].map((section) => (
-              <button
-                key={section}
-                onClick={() => scrollToSection(section)}
-                className="block w-full text-left py-3 capitalize hover:text-blue-400 transition-colors text-white"
-              >
-                {section === "hero" ? "Home" : section.replace("-", " ")}
-              </button>
-            ))}
-            {/* Resume Link - Mobile */}
-            <a
-              href={RESUME_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 w-full py-3 hover:text-blue-400 transition-colors text-blue-500"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              <FileText className="w-4 h-4 text-blue-500" />
-              Resume
-            </a>
-          </div>
-        </div>
-      )}
+      <a
+        className={styles.navCta}
+        data-anime-hover
+        href={RESUME_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        View résumé <ArrowUpRight size={13} aria-hidden="true" data-anime-nudge />
+      </a>
+
+      <button
+        type="button"
+        className={styles.menuButton}
+        data-anime-hover
+        onClick={() => setIsMenuOpen((open) => !open)}
+        aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-controls="primary-navigation"
+        aria-expanded={isMenuOpen}
+      >
+        {isMenuOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
+      </button>
     </nav>
   );
 };

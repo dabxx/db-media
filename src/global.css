@@ -3,32 +3,31 @@
 @tailwind utilities;
 
 :root {
-  --navigation-width: 21vw;
-  --bg-primary: #14131a;
-  --card-primary: #1c1b23;
-
-  --btn-highlight: #2bd576;
-  --btn-primary: #3a3942;
-  --btn-secondary: #1c1b23;
-  --button-bg-hover: #515151;
-
-  --text-primary: #8b8a91;
-  --text-secondary: #79787f;
-  --text-info: #4f4f52;
-  --text-highlight: #fff;
+  --navigation-width: 0px;
+  --bg-primary: #080a10;
+  --card-primary: #141824;
+  --btn-highlight: #66e4eb;
+  --btn-primary: #6d8bff;
+  --btn-secondary: #141824;
+  --button-bg-hover: #526bc6;
+  --text-primary: #d7d9e1;
+  --text-secondary: #a4a7b3;
+  --text-info: #858b9d;
+  --text-highlight: #f0eee8;
 }
-
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap");
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-    sans-serif;
+  font-family: "DM Sans", "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background: var(--bg-primary);
   padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
 }
 
 code {
@@ -66,7 +65,13 @@ code {
   background: var(--btn-primary);
 }
 
-ul li:hover {
-  transform: translateY(-5px);
-  transition: transform 0.3s ease;
+::selection {
+  color: #080a10;
+  background: #8ceaf1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
