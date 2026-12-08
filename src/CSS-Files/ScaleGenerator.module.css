@@ -1,0 +1,1106 @@
+.page {
+  --paper: #f3f0ed;
+  --muted: #9c9694;
+  --faint: #696466;
+  --line: rgba(243, 240, 237, 0.13);
+  --red: #ee303d;
+  --red-bright: #ff626b;
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow: clip;
+  padding: 142px 0 62px;
+  background:
+    radial-gradient(ellipse at 82% 7%, rgba(181, 24, 37, 0.17), transparent 34rem),
+    radial-gradient(ellipse at 2% 48%, rgba(110, 14, 23, 0.12), transparent 32rem),
+    #09090b;
+  color: var(--paper);
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+}
+
+.ambient {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambientGlow {
+  position: absolute;
+  top: 24rem;
+  right: -15rem;
+  width: min(58vw, 760px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(218, 29, 43, 0.13), transparent 68%);
+  filter: blur(12px);
+  animation: glowDrift 18s ease-in-out infinite alternate;
+}
+
+.ambientGrid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.13;
+  background-image:
+    linear-gradient(rgba(239, 230, 225, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(239, 230, 225, 0.055) 1px, transparent 1px);
+  background-size: 70px 70px;
+  mask-image: linear-gradient(to bottom, black, transparent 80%);
+}
+
+.shell {
+  position: relative;
+  width: min(calc(100% - 72px), 1280px);
+  margin: 0 auto;
+}
+
+.hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+  padding: 17px 0 56px;
+}
+
+.heroCopy {
+  max-width: 860px;
+}
+
+.eyebrow,
+.panelEyebrow,
+.modeHeader,
+.notesHeader,
+.sectionMeta,
+.instrumentIndex,
+.readoutLabel,
+.readoutMode,
+.footer > span {
+  font-family: "DM Mono", "Courier New", monospace;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 22px;
+  color: #d7d1ce;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+
+.eyebrow > span:not(.statusDot) {
+  color: var(--red);
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--red-bright);
+  box-shadow: 0 0 13px rgba(238, 48, 61, 0.75);
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: "Unbounded", "Space Grotesk", sans-serif;
+  font-size: clamp(52px, 8.1vw, 112px);
+  font-weight: 700;
+  letter-spacing: -0.095em;
+  line-height: 0.98;
+}
+
+.hero h1 em {
+  color: var(--red-bright);
+  font-style: normal;
+}
+
+.heroDescription {
+  max-width: 540px;
+  margin: 24px 0 0;
+  color: #aaa4a2;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.heroReadout {
+  position: relative;
+  flex: 0 0 194px;
+  min-height: 165px;
+  padding: 20px;
+  border: 1px solid rgba(238, 48, 61, 0.28);
+  background:
+    linear-gradient(145deg, rgba(238, 48, 61, 0.12), transparent 62%),
+    rgba(17, 15, 17, 0.77);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+
+.readoutLabel,
+.readoutMode {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.13em;
+}
+
+.heroReadout strong {
+  display: block;
+  margin: 9px 0 4px -5px;
+  color: var(--paper);
+  font-family: "Unbounded", "Space Grotesk", sans-serif;
+  font-size: 62px;
+  letter-spacing: -0.1em;
+  line-height: 1;
+}
+
+.readoutMode {
+  color: #f36a71;
+}
+
+.readoutCrosshair {
+  position: absolute;
+  right: 16px;
+  bottom: 10px;
+  color: rgba(238, 48, 61, 0.7);
+  font-size: 30px;
+  font-weight: 200;
+}
+
+.explorer,
+.instrumentCard {
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, rgba(23, 21, 23, 0.94), rgba(13, 12, 14, 0.9));
+  box-shadow: 0 24px 90px rgba(0, 0, 0, 0.22);
+}
+
+.explorer {
+  overflow: hidden;
+  border-radius: 4px 22px 4px 22px;
+}
+
+.sectionBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 72px;
+  padding: 16px 27px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.018);
+}
+
+.sectionBar > div {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.sectionIndex {
+  color: var(--red-bright);
+  font-family: "DM Mono", "Courier New", monospace;
+  font-size: 11px;
+}
+
+.sectionBar h2 {
+  margin: 0;
+  font-family: "Unbounded", "Space Grotesk", sans-serif;
+  font-size: clamp(14px, 1.7vw, 19px);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+}
+
+.sectionMeta {
+  color: var(--faint);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.explorerGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+}
+
+.circlePanel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 23px 26px 26px;
+  border-right: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(157, 21, 32, 0.12), transparent 58%),
+    rgba(8, 8, 10, 0.37);
+}
+
+.circleStage {
+  position: relative;
+  width: min(100%, 460px);
+  aspect-ratio: 1;
+}
+
+.circleSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.outerRing,
+.innerRing {
+  fill: none;
+  stroke: rgba(243, 240, 237, 0.16);
+}
+
+.outerRing {
+  stroke-dasharray: 1 4;
+  stroke-width: 1.3;
+  animation: ringRotate 58s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.innerRing {
+  stroke: rgba(238, 48, 61, 0.36);
+  stroke-dasharray: 2 7;
+  stroke-width: 1;
+}
+
+.centerHalo {
+  fill: rgba(238, 48, 61, 0.045);
+  stroke: rgba(238, 48, 61, 0.26);
+  stroke-width: 1;
+}
+
+.circleNode {
+  cursor: pointer;
+  outline: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 180ms ease;
+}
+
+.circleNode:hover {
+  transform: scale(1.09);
+}
+
+.circleNode:focus-visible .noteDisc {
+  stroke: #fff;
+  stroke-width: 2.5;
+}
+
+.noteDisc {
+  fill: #191719;
+  stroke: rgba(244, 240, 237, 0.35);
+  stroke-width: 1.2;
+  transition: fill 200ms ease, stroke 200ms ease, r 200ms ease;
+}
+
+.circleNode:hover .noteDisc {
+  fill: #352023;
+  stroke: var(--red-bright);
+}
+
+.noteLabel,
+.centerNote,
+.centerMode {
+  pointer-events: none;
+  user-select: none;
+}
+
+.noteLabel {
+  fill: #d4cdca;
+  font-family: "DM Mono", "Courier New", monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.selectedNoteLabel {
+  fill: #fff;
+}
+
+.centerDisc {
+  fill: #100e10;
+  stroke: rgba(238, 48, 61, 0.68);
+  stroke-width: 1;
+}
+
+.centerNote {
+  fill: var(--paper);
+  font-family: "Unbounded", "Space Grotesk", sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.09em;
+}
+
+.centerMode {
+  fill: #f3656d;
+  font-family: "DM Mono", "Courier New", monospace;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+}
+
+.orbitLabel,
+.orbitLabelBottom {
+  position: absolute;
+  color: var(--faint);
+  font-family: "DM Mono", "Courier New", monospace;
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  pointer-events: none;
+}
+
+.orbitLabel {
+  top: 10%;
+  right: 5%;
+}
+
+.orbitLabelBottom {
+  bottom: 10%;
+  left: 4%;
+}
+
+.circleHint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.circleHint span {
+  color: var(--red-bright);
+}
+
+.scalePanel {
+  min-width: 0;
+  padding: 31px clamp(22px, 3.2vw, 44px) 28px;
+}
+
+.panelEyebrow,
+.modeHeader,
+.notesHeader {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.13em;
+}
+
+.scaleHeading {
+  display: flex;
+  align-items: baseline;
+  gap: 11px;
+  margin-top: 12px;
+}
+
+.scaleHeading strong {
+  color: var(--red-bright);
+  font-family: "Unbounded", "Space Grotesk", sans-serif;
+  font-size: clamp(34px, 4vw, 51px);
+  letter-spacing: -0.1em;
+  line-height: 1.1;
+}
+
+.scaleHeading span {
+  color: var(--paper);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.scaleSubheading {
+  margin: 8px 0 27px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.modeHeader,
+.notesHeader {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0 9px;
+  border-top: 1px solid var(--line);
+}
+
+.modeHeader span:last-child,
+.notesHeader span:last-child {
+  color: var(--faint);
+}
+
+.modeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+.modeButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid rgba(243, 240, 237, 0.12);
+  border-radius: 2px 9px 2px 9px;
+  background: rgba(255, 255, 255, 0.025);
+  color: #c9c3c0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  text-align: left;
+  transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.modeButton:hover,
+.modeButton:focus-visible {
+  border-color: rgba(238, 48, 61, 0.56);
+  color: var(--paper);
+  outline: none;
+}
+
+.modeButtonActive {
+  border-color: rgba(238, 48, 61, 0.65);
+  background: rgba(194, 27, 40, 0.16);
+  color: #fff;
+}
+
+.modeNumber {
+  color: #71696a;
+  font-family: "DM Mono", "Courier New", monospace;
+  font-size: 8px;
+}
+
+.modeButtonActive .modeNumber,
+.modeArrow {
+  color: var(--red-bright);
+}
+
+.modeArrow {
+  margin-left: auto;
+  opacity: 0;
+  transition: opacity 180ms ease, transform 180ms ease;
+  transform: translate(-3px, 3px);
+}
+
+.modeButton:hover .modeArrow,
+.modeButtonActive .modeArrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.scaleNotes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scaleNote {
+  display: grid;
+  grid-template-columns: 29px 27px minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 5px 8px;
+  border: 1px solid rgba(243, 240, 237, 0.08);
+  background: rgba(255, 255, 255, 0.018);
+}
+
+.scaleNoteRoot {
+  border-color: rgba(238, 48, 61, 0.44);
+  background: linear-gradient(90deg, rgba(197, 26, 40, 0.15), rgba(255, 255, 255, 0.02));
+}
+
+.degree {
+  color: #817a79;
+  font-family: "DM Mono", "Courier New", monospace;
+  font-size: 8px;
+}
+
+.scaleNote strong {
+  color: var(--paper);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 14px;
+}
+
+.scaleNoteRoot strong {
+  color: var(--red-bright);
+}
+
+.chordNotes {
+  overflow: hidden;
+  color: #8d8584;
+  font-family: "DM Mono", "Courier New", monospace;
+  font-size: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.instruments {
+  margin-top: 65px;
+}
+
+.instruments > .sectionBar {
+  min-height: 68px;
+  padding: 12px 0;
+  border-bottom: 0;
+  background: transparent;
+}
+
+.instrumentStack {
+  display: grid;
+  gap: 14px;
+}
+
+.instrumentCard {
+  overflow: hidden;
+  border-radius: 4px 15px 4px 15px;
+}
+
+.instrumentHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.instrumentTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.instrumentIcon {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  place-items: center;
+  border: 1px solid rgba(238, 48, 61, 0.32);
+  border-radius: 3px 11px 3px 11px;
+  background: rgba(238, 48, 61, 0.08);
+  color: var(--red-bright);
+}
+
+.instrumentTitle h3 {
+  margin: 0;
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.instrumentTitle p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.instrumentIndex {
+  color: var(--faint);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.fretboardScroller,
+.pianoScroller {
+  overflow-x: auto;
+  padding: 22px;
+  scrollbar-color: #77232a #171416;
+  scrollbar-width: thin;
+}
+
+.fretboardScroller:focus-visible {
+  outline: 2px solid var(--red-bright);
+  outline-offset: -3px;
+}
+
+.fretboard {
+  min-width: 830px;
+}
+
+.fretMarkerRow,
+.fretRow,
+.fretNumberRow {
+  display: grid;
+  grid-template-columns: 38px repeat(13, minmax(48px, 1fr));
+}
+
+.fretMarkerRow {
+  min-height: 18px;
+}
+
+.fretMarkerCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fretMarkerCell i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(243, 240, 237, 0.38);
+}
+
+.fretMarkerCell .doubleMarker {
+  box-shadow: 0 -5px rgba(243, 240, 237, 0.38), 0 5px rgba(243, 240, 237, 0.38);
+}
+
+.fretRow {
+  min-height: 51px;
+}
+
+.stringLabel {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  color: var(--muted);
+  font-family: "DM Mono", "Courier New", monospace;
+  font-size: 10px;
+}
+
+.fretCell {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  place-items: center;
+  border-left: 1px solid rgba(218, 205, 198, 0.21);
+}
+
+.fretCell:first-of-type {
+  border-left: 3px solid rgba(218, 205, 198, 0.55);
+}
+
+.stringLine {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(205, 197, 190, 0.67), rgba(205, 197, 190, 0.24));
+  pointer-events: none;
+}
+
+.fretNote {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(242, 240, 237, 0.13);
+  border-radius: 50%;
+  background: #312a2b;
+  color: #e8dfda;
+  cursor: pointer;
+  font-family: "DM Mono", "Courier New", monospace;
+  font-size: 8px;
+  transition: transform 150ms ease, background 150ms ease, box-shadow 150ms ease;
+}
+
+.fretNote:hover,
+.fretNote:focus-visible {
+  outline: none;
+  transform: scale(1.17);
+}
+
+.fretNote:not(.rootNote) {
+  border-color: rgba(238, 48, 61, 0.42);
+  background: #542127;
+  color: #ffe4e2;
+}
+
+.fretNote.rootNote {
+  border-color: #ff9297;
+  background: var(--red);
+  box-shadow: 0 0 17px rgba(238, 48, 61, 0.48);
+  color: #fff;
+}
+
+.fretNumberRow {
+  padding-top: 8px;
+  color: #787171;
+  font-family: "DM Mono", "Courier New", monospace;
+  font-size: 9px;
+  text-align: center;
+}
+
+.piano {
+  position: relative;
+  width: min(100%, 650px);
+  min-width: 400px;
+  margin: 0 auto;
+  padding-bottom: 4px;
+}
+
+.whiteKeys {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.whiteKey {
+  position: relative;
+  height: clamp(115px, 18vw, 180px);
+  padding: 0;
+  border: 1px solid #aaa5a2;
+  border-radius: 0 0 5px 5px;
+  background: linear-gradient(180deg, #e8e4df, #c9c2bc);
+  color: #262122;
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.whiteKey:hover {
+  background: #fff;
+}
+
+.whiteKey > span,
+.blackKey > span {
+  position: absolute;
+  right: 0;
+  bottom: 10px;
+  left: 0;
+  font-family: "DM Mono", "Courier New", monospace;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.whiteKey.inScaleKey {
+  background: linear-gradient(180deg, #f8d8d6, #d89c9e);
+}
+
+.whiteKey.rootKey {
+  border-color: #ff999e;
+  background: linear-gradient(180deg, #ff7279, #be202d);
+  color: #fff;
+}
+
+.blackKeys {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 62%;
+  pointer-events: none;
+}
+
+.blackKey {
+  position: absolute;
+  top: 0;
+  width: 9.5%;
+  height: 100%;
+  padding: 0;
+  border: 1px solid #050506;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(100deg, #262124, #080708 48%, #2c2527);
+  box-shadow: 0 7px 9px rgba(0, 0, 0, 0.45);
+  color: #d8ceca;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.blackKey:hover {
+  background: #4a2227;
+}
+
+.blackKey > span {
+  bottom: 8px;
+  font-size: 8px;
+}
+
+.blackKey.inScaleBlackKey {
+  border-color: #9f3540;
+  background: linear-gradient(100deg, #742630, #37191d 48%, #792b33);
+}
+
+.blackKey.rootBlackKey {
+  border-color: #ff9297;
+  background: linear-gradient(100deg, #ed303d, #8e1722 48%, #ed303d);
+  color: #fff;
+}
+
+.whiteKey:focus-visible,
+.blackKey:focus-visible,
+.fretNote:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.instrumentLegend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.instrumentLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.instrumentLegend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.legendRoot {
+  background: var(--red);
+  box-shadow: 0 0 8px rgba(238, 48, 61, 0.55);
+}
+
+.legendScale {
+  background: #70252d;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 66px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.footerMark {
+  flex: 0 0 auto;
+  color: var(--red-bright);
+  font-family: "DM Mono", "Courier New", monospace;
+  font-size: 10px;
+}
+
+.footer p {
+  flex: 1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.footer p strong {
+  color: var(--paper);
+  font-weight: 500;
+}
+
+.footer > span {
+  color: var(--faint);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+
+@keyframes ringRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes glowDrift {
+  from {
+    transform: translate3d(-4%, 0, 0) scale(0.94);
+  }
+  to {
+    transform: translate3d(3%, 2%, 0) scale(1.08);
+  }
+}
+
+@media (max-width: 920px) {
+  .shell {
+    width: min(calc(100% - 48px), 760px);
+  }
+
+  .hero {
+    align-items: flex-start;
+    gap: 28px;
+  }
+
+  .heroReadout {
+    flex-basis: 165px;
+  }
+
+  .explorerGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .circlePanel {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .circleStage {
+    width: min(100%, 420px);
+  }
+
+  .scalePanel {
+    padding: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding-top: 116px;
+  }
+
+  .shell {
+    width: calc(100% - 32px);
+  }
+
+  .hero {
+    display: block;
+    padding: 12px 0 32px;
+  }
+
+  .eyebrow {
+    margin-bottom: 17px;
+    font-size: 9px;
+  }
+
+  .hero h1 {
+    font-size: clamp(44px, 13vw, 68px);
+  }
+
+  .heroDescription {
+    max-width: 440px;
+    margin-top: 15px;
+    font-size: 13px;
+  }
+
+  .heroReadout {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 4px 12px;
+    width: 100%;
+    min-height: 0;
+    margin-top: 20px;
+    padding: 13px 15px;
+    clip-path: none;
+  }
+
+  .readoutLabel,
+  .readoutMode {
+    grid-column: 1;
+  }
+
+  .heroReadout strong {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 0;
+    font-size: 40px;
+  }
+
+  .readoutCrosshair {
+    display: none;
+  }
+
+  .sectionBar {
+    min-height: 60px;
+    padding: 13px 15px;
+  }
+
+  .sectionBar > div {
+    gap: 9px;
+  }
+
+  .sectionBar h2 {
+    font-size: 13px;
+  }
+
+  .sectionMeta {
+    font-size: 7px;
+    text-align: right;
+  }
+
+  .circlePanel {
+    padding: 18px 12px 20px;
+  }
+
+  .circleStage {
+    width: min(100%, 360px);
+  }
+
+  .noteLabel {
+    font-size: 10px;
+  }
+
+  .orbitLabel,
+  .orbitLabelBottom {
+    font-size: 7px;
+  }
+
+  .scalePanel {
+    padding: 23px 16px 19px;
+  }
+
+  .modeButton {
+    min-height: 38px;
+    gap: 6px;
+    padding: 7px;
+    font-size: 10px;
+  }
+
+  .scaleNote {
+    grid-template-columns: 23px 22px minmax(0, 1fr);
+    gap: 5px;
+    padding: 5px;
+  }
+
+  .chordNotes {
+    font-size: 7px;
+  }
+
+  .instruments {
+    margin-top: 43px;
+  }
+
+  .instruments > .sectionBar {
+    padding: 10px 0;
+  }
+
+  .instrumentHeader {
+    padding: 14px;
+  }
+
+  .fretboardScroller,
+  .pianoScroller {
+    padding: 15px;
+  }
+
+  .instrumentLegend {
+    gap: 9px 14px;
+    font-size: 9px;
+  }
+
+  .footer {
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 42px;
+  }
+
+  .footer > span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambientGlow,
+  .outerRing {
+    animation: none;
+  }
+
+  .circleNode,
+  .noteDisc,
+  .modeButton,
+  .modeArrow,
+  .fretNote,
+  .whiteKey,
+  .blackKey {
+    transition: none;
+  }
+}
