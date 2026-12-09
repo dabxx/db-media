@@ -17,7 +17,7 @@ import styles from "../CSS-Files/Portfolio.module.css";
 import HeroMotionScene from "../Components/HeroMotionScene";
 
 const RESUME_URL =
-  "https://drive.google.com/file/d/1oHWf3zINWeTvdUkgGs9f9VXHNSoew0-F/view?usp=sharing";
+  "https://drive.google.com/file/d/1cEYUbXjzswF3uvLK8a23DGwDHIigArRl/view?usp=sharing";
 
 const services = [
   {
