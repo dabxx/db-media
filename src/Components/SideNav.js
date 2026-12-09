@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import styles from "../CSS-Files/Portfolio.module.css";
 
 const RESUME_URL =
-  "https://drive.google.com/file/d/1oHWf3zINWeTvdUkgGs9f9VXHNSoew0-F/view?usp=sharing";
+  "https://drive.google.com/file/d/1cEYUbXjzswF3uvLK8a23DGwDHIigArRl/view";
 
 const sections = [
   ["hero", "Home"],
