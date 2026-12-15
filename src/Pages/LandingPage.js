@@ -15,9 +15,7 @@ import {
 } from "lucide-react";
 import styles from "../CSS-Files/Portfolio.module.css";
 import HeroMotionScene from "../Components/HeroMotionScene";
-
-const RESUME_URL =
-  "https://drive.google.com/file/d/1cEYUbXjzswF3uvLK8a23DGwDHIigArRl/view?usp=sharing";
+import { RESUME_URL } from "../portfolioLinks";
 
 const services = [
   {

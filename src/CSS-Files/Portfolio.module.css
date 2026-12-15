@@ -129,7 +129,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--ink);
+  color: #f3f0ed;
   text-decoration: none;
 }
 
@@ -150,14 +150,36 @@
 }
 
 .brandWord {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  color: #f3f0ed;
   font-family: "Space Grotesk", sans-serif;
   font-size: 17px;
-  font-weight: 700;
-  letter-spacing: -0.06em;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-shadow: 0 0 14px rgba(238, 48, 61, 0.2);
+}
+
+.brandWord::after {
+  position: absolute;
+  right: 1px;
+  bottom: -5px;
+  left: 0;
+  height: 1px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ee303d, rgba(238, 48, 61, 0));
+  content: "";
 }
 
 .brandWord span {
-  color: var(--cyan);
+  display: inline-block;
+  margin-left: 1px;
+  color: #ff5964;
+  font-size: 1.15em;
+  text-shadow: 0 0 9px rgba(238, 48, 61, 0.6);
+  transform: translateY(0.04em);
 }
 
 .navLinks {
@@ -193,10 +215,15 @@
 
 .navLink:hover,
 .navLink.active {
-  color: var(--ink);
+  color: #d3ff29;
+}
+
+.navLink.active {
+  font-weight: 700;
 }
 
 .navLink.active::after {
+  background: #d3ff29;
   transform: scaleX(1);
 }
 
@@ -1371,7 +1398,8 @@
   }
 
   .navLink.active {
-    background: rgba(106, 135, 239, 0.12);
+    background: #d3ff29;
+    color: #10110b;
   }
 
   .navLink::after {

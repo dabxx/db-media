@@ -31,6 +31,11 @@ test('renders the portfolio story and contact form', () => {
   expect(document.querySelector('#work')).not.toBeInTheDocument();
   expect(document.querySelector('nav a.navCta')).toHaveTextContent(/view résumé/i);
   expect(document.querySelector('main a.resumeButton')).toHaveTextContent(/view résumé/i);
+  const resumeLinks = document.querySelectorAll('a[href*="drive.google.com"]');
+  expect(resumeLinks).toHaveLength(2);
+  expect(resumeLinks[0].getAttribute('href')).toBe(
+    resumeLinks[1].getAttribute('href'),
+  );
   expect(screen.getByLabelText(/your name/i)).toBeInTheDocument();
 });
 
@@ -60,4 +65,68 @@ test('the bass fretboard includes the low B string', () => {
   expect(
     screen.getByRole('button', { name: 'Select B on B string, fret 0' }),
   ).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('the Christmas greeting tells Jesus’ story through artwork and video', () => {
+  const originalPath = window.location.pathname;
+  window.history.pushState({}, '', '/merry-christmas-daniel');
+
+  const { unmount } = render(<App />);
+
+  expect(
+    screen.getByRole('heading', { name: /the light came near/i }),
+  ).toBeInTheDocument();
+  expect(document.querySelectorAll('img')).toHaveLength(4);
+  expect(document.querySelectorAll('figcaption')).toHaveLength(0);
+  expect(screen.queryByText(/public domain|view artwork|pexels/i)).not.toBeInTheDocument();
+  expect(document.querySelectorAll('[data-story-motif]')).toHaveLength(4);
+  expect(
+    Array.from(document.querySelectorAll('video source')).map((source) =>
+      source.getAttribute('src'),
+    ),
+  ).toEqual([
+    '/images/christmas/dark-storm-clouds.mp4',
+    '/images/christmas/sunrise-clouds.mp4',
+  ]);
+  expect(document.querySelectorAll('[data-3d-relic]')).toHaveLength(2);
+  expect(document.querySelectorAll('canvas')).toHaveLength(2);
+  expect(document.querySelector('[data-floating-cross]')).toBeInTheDocument();
+  expect(document.querySelector('[data-floating-cross]').style.transform).toContain(
+    'translate3d',
+  );
+  expect(
+    document.querySelector('[data-story-motif="olive"]'),
+  ).toBeInTheDocument();
+  expect(document.querySelector('[data-lottie-animation]')).not.toBeInTheDocument();
+  expect(document.querySelectorAll('[data-story-reveal]').length).toBeGreaterThan(5);
+  expect(
+    screen.getByRole('heading', { name: /love made visible/i }),
+  ).toBeInTheDocument();
+  expect(
+    screen.getByRole('heading', { name: /love stayed to the end/i }),
+  ).toBeInTheDocument();
+  expect(
+    screen.getByRole('heading', { name: /the story opens into hope/i }),
+  ).toBeInTheDocument();
+  expect(
+    screen.getByRole('heading', { name: /the story is not over/i }),
+  ).toBeInTheDocument();
+  expect(screen.getByText('JOHN 3:16 · KING JAMES VERSION')).toBeInTheDocument();
+  expect(
+    screen.getByText(/the second coming—the promised return/i),
+  ).toBeInTheDocument();
+  expect(
+    screen.getByRole('heading', { name: /merry christmas, daniel/i }),
+  ).toBeInTheDocument();
+  expect(screen.getByText(/new year filled with peace/i)).toBeInTheDocument();
+  const footer = within(screen.getByRole('contentinfo'));
+  expect(footer.getByText(/designed and developed by/i)).toBeInTheDocument();
+  expect(footer.getByRole('link', { name: 'DB Media portfolio home' })).toHaveAttribute(
+    'href',
+    '/',
+  );
+  expect(screen.getByRole('navigation', { name: /story chapters/i })).toBeInTheDocument();
+
+  unmount();
+  window.history.pushState({}, '', originalPath);
 });
