@@ -2,9 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import styles from "../CSS-Files/Portfolio.module.css";
-
-const RESUME_URL =
-  "https://drive.google.com/file/d/1cEYUbXjzswF3uvLK8a23DGwDHIigArRl/view";
+import { RESUME_URL } from "../portfolioLinks";
 
 const sections = [
   ["hero", "Home"],
@@ -70,7 +68,7 @@ const Nav = () => {
         <span className={styles.brandOrb} aria-hidden="true" data-anime-logo>
           db
         </span>
-        <span className={styles.brandWord}>db<span>.</span></span>
+        <span className={styles.brandWord}>db media<span>.</span></span>
       </Link>
 
       <div
