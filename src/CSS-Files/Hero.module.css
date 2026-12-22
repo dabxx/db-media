@@ -1,0 +1,496 @@
+/* --u (about 1% of the screen height) and --nav-space come from .portfolio. */
+.hero {
+  position: relative;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  padding: var(--nav-space) 0 0;
+  isolation: isolate;
+  scroll-margin-top: -100px;
+}
+
+/* ---------- Copy ---------- */
+
+.copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: calc(var(--u) * 0.8) 0 calc(var(--u) * 1.6);
+  /* Let clicks reach the sword where the two overlap. */
+  pointer-events: none;
+}
+
+.copy a {
+  pointer-events: auto;
+}
+
+.role {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0;
+  color: #b9b1ae;
+  font: 500 12px "DM Mono", monospace;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 12px rgba(238, 48, 61, 0.7);
+}
+
+/* The headline is two copies, each clipped to one side of the same diagonal. */
+.title {
+  --size: calc(var(--u) * 17);
+  position: relative;
+  width: max-content;
+  margin: calc(var(--u) * 2) 0 calc(var(--u) * 2.2);
+  font-family: "Unbounded", "Space Grotesk", sans-serif;
+  font-size: var(--size);
+  font-weight: 700;
+  letter-spacing: -0.075em;
+  line-height: 0.88;
+}
+
+.face {
+  display: block;
+}
+
+.upper {
+  color: var(--ink);
+  clip-path: polygon(-10% -10%, 110% -10%, 110% 4.4%, -10% 95.6%);
+  translate: 0.022em -0.02em;
+}
+
+.lower {
+  position: absolute;
+  inset: 0;
+  color: var(--cyan);
+  clip-path: polygon(110% 4.4%, 110% 110%, -10% 110%, -10% 95.6%);
+  translate: -0.022em 0.02em;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.word {
+  display: inline-block;
+  transform-origin: 50% 100%;
+}
+
+.pulse {
+  width: 2.1em;
+  height: 0.63em;
+  margin-left: 0.22em;
+  overflow: visible;
+}
+
+.pulse path {
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-width: 2.4;
+}
+
+.pulseTrack {
+  opacity: 0.28;
+}
+
+.pulseSignal {
+  stroke-dasharray: 22 100;
+  stroke-dashoffset: 22;
+  animation: pulse-run 2.6s linear infinite;
+}
+
+@keyframes pulse-run {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+.seam {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.seam path {
+  stroke: #fff4ef;
+  stroke-width: 3px;
+  vector-effect: non-scaling-stroke;
+}
+
+.intro {
+  max-width: 470px;
+  margin: 0;
+  color: #c4bdba;
+  font-size: clamp(14px, calc(var(--u) * 1.95), 17px);
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin-top: calc(var(--u) * 2.8);
+}
+
+.resumeButton {
+  display: inline-flex;
+  min-height: clamp(44px, calc(var(--u) * 6.6), 58px);
+  align-items: center;
+  gap: 20px;
+  padding: 0 22px 0 26px;
+  background: #d92734;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  color: #fff8f4;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.resumeButton svg {
+  transition: translate 180ms ease;
+}
+
+.resumeButton:hover,
+.resumeButton:focus-visible {
+  background: var(--ink);
+  color: #0d0b0d;
+}
+
+.resumeButton:hover svg {
+  translate: 3px -3px;
+}
+
+.talkLink {
+  padding: 10px 0;
+  color: var(--ink);
+  font-size: 15px;
+  text-decoration: underline;
+  text-decoration-color: rgba(238, 48, 61, 0.7);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 7px;
+  transition: text-decoration-color 180ms ease;
+}
+
+.talkLink:hover {
+  text-decoration-color: var(--ink);
+}
+
+/* ---------- Sword and instruments ---------- */
+
+.visual {
+  position: absolute;
+  z-index: 0;
+  top: 7%;
+  right: -4%;
+  width: min(72%, 108svh);
+  height: 82%;
+}
+
+.rings,
+.callouts {
+  position: absolute;
+  /* Matches the inset of the 3D scene, so everything shares one centre. */
+  inset: 2% 4% 4% 8%;
+  pointer-events: none;
+}
+
+.rings svg,
+.callouts {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.callouts {
+  z-index: 2;
+  width: 88%;
+  height: 94%;
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.callouts[data-tracking] {
+  opacity: 1;
+}
+
+.rings svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: auto;
+  height: 100%;
+  aspect-ratio: 1;
+  margin: 0;
+  translate: -50% -50%;
+  will-change: transform;
+}
+
+.ringOuter {
+  animation: ring-turn 90s linear infinite;
+}
+
+.ringInner {
+  animation: ring-turn 38s linear infinite reverse;
+}
+
+@keyframes ring-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ticks {
+  stroke: rgba(243, 240, 237, 0.34);
+  stroke-dasharray: 0.35 2.65;
+  stroke-width: 12;
+}
+
+.ticksMajor {
+  stroke: rgba(238, 48, 61, 0.95);
+  stroke-dasharray: 0.55 29.45;
+  stroke-width: 28;
+}
+
+.arc {
+  stroke: var(--cyan);
+  stroke-dasharray: 46 134;
+  stroke-width: 2.5;
+}
+
+.hairline {
+  stroke: rgba(243, 240, 237, 0.16);
+  stroke-width: 1.5;
+}
+
+.arcInner {
+  stroke: rgba(243, 240, 237, 0.75);
+  stroke-dasharray: 28 332;
+  stroke-width: 3;
+}
+
+.node {
+  fill: var(--cyan);
+}
+
+.marker {
+  stroke: rgba(243, 240, 237, 0.9);
+  stroke-width: 1.8;
+}
+
+.markerCore {
+  fill: var(--cyan);
+}
+
+.leader {
+  stroke: rgba(243, 240, 237, 0.45);
+  stroke-width: 1.5;
+}
+
+.skill,
+.part {
+  text-anchor: end;
+}
+
+.skill {
+  fill: var(--ink);
+  font: 600 25px "Space Grotesk", sans-serif;
+}
+
+.part {
+  fill: #b9b1ae;
+  font: 400 19px "DM Mono", monospace;
+}
+
+.hint {
+  position: absolute;
+  z-index: 2;
+  right: 7%;
+  bottom: 5%;
+  color: #b9b1ae;
+  font: 400 12px "DM Mono", monospace;
+  pointer-events: none;
+}
+
+/* ---------- Bottom strip ---------- */
+
+.strip {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  border-top: 1px solid rgba(243, 240, 237, 0.16);
+}
+
+.cell,
+.scrollCue {
+  display: flex;
+  min-height: clamp(52px, calc(var(--u) * 8.4), 78px);
+  align-items: center;
+}
+
+.cell {
+  gap: 20px;
+  margin-right: 30px;
+  padding-right: 30px;
+  border-right: 1px solid rgba(243, 240, 237, 0.16);
+}
+
+.cellLabel {
+  color: #9b9391;
+  font: 400 12px "DM Mono", monospace;
+}
+
+.cellItems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  color: var(--ink);
+  font: 500 14px "Space Grotesk", sans-serif;
+}
+
+.scrollCue {
+  gap: 12px;
+  justify-self: end;
+  color: var(--ink);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.scrollCue svg {
+  color: var(--cyan);
+}
+
+.scrollCue:hover {
+  color: #ff7078;
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 1100px) {
+  .cell {
+    gap: 6px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    margin-right: 20px;
+    padding-right: 20px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .callouts,
+  .hint {
+    display: none;
+  }
+
+  .visual {
+    top: 50%;
+    right: -8%;
+    width: min(64vw, 80svh);
+    height: min(64vw, 80svh);
+    translate: 0 -50%;
+  }
+
+  .intro {
+    max-width: 370px;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    --u: 7px;
+    min-height: 0;
+    padding-top: 104px;
+    scroll-margin-top: 0;
+  }
+
+  .copy {
+    flex: none;
+    padding: 0;
+  }
+
+  .role {
+    font-size: 11px;
+  }
+
+  .title {
+    --size: clamp(58px, 19.5vw, 128px);
+  }
+
+  .visual {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    height: clamp(340px, 96vw, 520px);
+    margin: 14px 0 46px;
+    translate: none;
+  }
+
+  .rings {
+    inset: 0;
+  }
+
+  .hint {
+    display: block;
+    right: 0;
+    bottom: -26px;
+    left: 0;
+    text-align: center;
+  }
+
+  .intro {
+    max-width: 470px;
+  }
+
+  .strip {
+    grid-template-columns: 1fr;
+    margin-top: 30px;
+  }
+
+  .cell {
+    margin: 0;
+    padding: 14px 0;
+    border-right: 0;
+    border-bottom: 1px solid rgba(243, 240, 237, 0.16);
+  }
+
+  .scrollCue {
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ringOuter,
+  .ringInner,
+  .pulseSignal {
+    animation: none;
+  }
+
+  .pulseSignal {
+    stroke-dasharray: none;
+  }
+
+  .hint {
+    display: none;
+  }
+}

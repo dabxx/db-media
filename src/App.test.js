@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import App from './App';
 import CircleOfFifthsApp from './Pages/ScaleGenerator';
 
@@ -67,14 +67,14 @@ test('the bass fretboard includes the low B string', () => {
   ).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('the Christmas greeting tells Jesus’ story through artwork and video', () => {
+test('the Christmas greeting tells Jesus’ story through artwork and video', async () => {
   const originalPath = window.location.pathname;
   window.history.pushState({}, '', '/merry-christmas-daniel');
 
   const { unmount } = render(<App />);
 
   expect(
-    screen.getByRole('heading', { name: /the light came near/i }),
+    await screen.findByRole('heading', { name: /the light came near/i }),
   ).toBeInTheDocument();
   expect(document.querySelectorAll('img')).toHaveLength(4);
   expect(document.querySelectorAll('figcaption')).toHaveLength(0);
@@ -91,8 +91,10 @@ test('the Christmas greeting tells Jesus’ story through artwork and video', ()
   expect(document.querySelectorAll('[data-3d-relic]')).toHaveLength(2);
   expect(document.querySelectorAll('canvas')).toHaveLength(2);
   expect(document.querySelector('[data-floating-cross]')).toBeInTheDocument();
-  expect(document.querySelector('[data-floating-cross]').style.transform).toContain(
-    'translate3d',
+  await waitFor(() =>
+    expect(document.querySelector('[data-floating-cross]').style.transform).toContain(
+      'translate3d',
+    ),
   );
   expect(
     document.querySelector('[data-story-motif="olive"]'),

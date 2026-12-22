@@ -1,6 +1,5 @@
 import { useRef, useState } from "react";
 import {
-  ArrowDown,
   ArrowDownRight,
   ArrowLeft,
   ArrowRight,
@@ -14,8 +13,8 @@ import {
   Send,
 } from "lucide-react";
 import styles from "../CSS-Files/Portfolio.module.css";
-import HeroMotionScene from "../Components/HeroMotionScene";
-import { RESUME_URL } from "../portfolioLinks";
+import Hero from "../Components/Hero";
+import katanaImage from "../assets/katana.webp";
 
 const services = [
   {
@@ -142,13 +141,8 @@ const ScrollBlade = ({ className = "" }) => (
     data-anime-scroll="blade"
     aria-hidden="true"
   >
-    <div className={styles.bladeModel}>
-      <span className={styles.bladeAura} />
-      <span className={styles.bladeSteel} />
-      <span className={styles.bladeGuard} />
-      <span className={styles.bladeGrip}><i /><i /><i /></span>
-      <span className={styles.bladePommel} />
-    </div>
+    <img className={styles.bladeImage} src={katanaImage} alt="" loading="lazy" decoding="async" />
+    <span className={styles.bladeGleam} />
   </div>
 );
 
@@ -220,90 +214,7 @@ const LandingPage = () => {
       </div>
 
       <div className={styles.main}>
-        <section id="hero" className={styles.hero}>
-          <div className={styles.heroCopy}>
-            <div className={styles.eyebrow} data-anime-intro>
-              <span className={styles.statusDot} data-anime-pulse />
-              <span>Software engineer / creative technologist / 001</span>
-            </div>
-
-            <h1 className={styles.heroTitle} data-anime-intro data-anime-type>
-              <span className={styles.titleLine}><AnimatedWords text="CODE" /></span>
-              <span className={`${styles.titleLine} ${styles.titleOutline}`}>
-                <AnimatedWords text="IS" />
-              </span>
-              <span className={`${styles.titleLine} ${styles.titleAccent}`} data-anime-gradient>
-                <AnimatedWords text="ALIVE" className={styles.titleAccentWord} />
-                <span className={styles.titlePunctuation}>.</span>
-              </span>
-            </h1>
-
-            <p className={styles.heroIntro} data-anime-intro>
-              I&apos;m Dany Binu — software engineer, designer, and digital
-              explorer. I build across frontend, backend, and AI — with a
-              soft spot for interfaces that feel like they escaped the screen.
-            </p>
-
-            <div className={styles.heroActions} data-anime-intro>
-              <a
-                className={`${styles.primaryButton} ${styles.resumeButton}`}
-                data-anime-hover
-                data-anime-resume
-                href={RESUME_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View résumé <ArrowUpRight size={18} aria-hidden="true" data-anime-nudge />
-              </a>
-              <a className={styles.textLink} data-anime-hover href="#contact">
-                Let&apos;s talk <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
-            </div>
-            <div className={styles.heroStack} data-anime-intro>
-              <span>RUNNING ON</span>
-              <strong>REACT</strong>
-              <i />
-              <strong>NODE</strong>
-              <i />
-              <strong>THREE.JS</strong>
-              <i />
-              <strong>AI</strong>
-            </div>
-            <div className={styles.heroExperience} data-anime-intro>
-              <span>EXPERIENCE /</span>
-              <strong>LSEG</strong>
-              <span>orchestro.ai</span>
-              <span>Numato Labs</span>
-            </div>
-          </div>
-
-          <div className={styles.heroVisual} aria-hidden="true">
-            <div className={styles.heroPanel}>
-              <div className={styles.heroPanelGrid} />
-              <HeroMotionScene />
-              <span className={styles.heroPanelIndex}>DANY BINU / SOFTWARE / 001</span>
-              <div className={styles.heroMonogram}>DB<span>.</span></div>
-              <div className={styles.heroPanelDetails}>
-                <span>FRONTEND</span>
-                <span>BACKEND</span>
-                <span>INTELLIGENCE</span>
-              </div>
-              <span className={styles.heroPanelCoordinate}>SYSTEMS WITH A LITTLE STRANGE / 001</span>
-            </div>
-            <div className={styles.heroPanelNote}>
-              <span className={styles.noteGlyph} aria-hidden="true">✳</span>
-              <span>Real code. Weird energy.</span>
-            </div>
-          </div>
-
-          <a className={styles.scrollCue} href="#stack">
-            <span>Drop into the stack</span>
-            <ArrowDown size={15} aria-hidden="true" data-anime-nudge />
-          </a>
-          <div className={styles.heroCoordinates} aria-hidden="true">
-            WEB&nbsp; / &nbsp;AI&nbsp; / &nbsp;IMMERSIVE
-          </div>
-        </section>
+        <Hero />
 
         <section id="stack" className={styles.stackSection}>
           <ScrollBlade className={styles.stackBlade} />
@@ -393,8 +304,8 @@ const LandingPage = () => {
         </section>
 
         <section id="journey" className={styles.storySection}>
-          <ScrollBlade className={styles.storyBlade} />
           <div className={styles.storyHeading}>
+            <ScrollBlade className={styles.storyBlade} />
             <Reveal>
               <div className={styles.sectionLabel}><span>03</span> / The process</div>
               <h2 data-anime-type>
@@ -497,14 +408,16 @@ const LandingPage = () => {
         </section>
 
         <section id="services" className={styles.servicesSection}>
-          <ScrollBlade className={styles.servicesBlade} />
-          <Reveal className={styles.sectionHeading}>
-            <div>
-              <div className={styles.sectionLabel}><span>05</span> / What I do</div>
-              <h2 data-anime-type><AnimatedWords text="Ideas into impact." /></h2>
-            </div>
-            <p>From the first sketch to the last line of code.</p>
-          </Reveal>
+          <div className={styles.servicesHeader}>
+            <ScrollBlade className={styles.servicesBlade} />
+            <Reveal className={styles.sectionHeading}>
+              <div>
+                <div className={styles.sectionLabel}><span>05</span> / What I do</div>
+                <h2 data-anime-type><AnimatedWords text="Ideas into impact." /></h2>
+              </div>
+              <p>From the first sketch to the last line of code.</p>
+            </Reveal>
+          </div>
           <div className={styles.serviceGrid}>
             {services.map((service, index) => {
               const Icon = service.icon;
