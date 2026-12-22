@@ -133,6 +133,7 @@ const AnimeDirector = ({ routeKey }) => {
     }
 
     let scrollFrame = null;
+    const lastProgress = new Map();
     const updateScrollScenes = () => {
       scrollFrame = null;
       const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -151,7 +152,8 @@ const AnimeDirector = ({ routeKey }) => {
 
       if (reducedMotion) return;
       const viewportHeight = window.innerHeight || 1;
-      scrollElements.forEach((element) => {
+      // Measure everything before writing, so scrolling never forces a re-layout.
+      const measured = scrollElements.map((element) => {
         const bounds = element.getBoundingClientRect();
         let sceneProgress = Math.max(
           0,
@@ -171,19 +173,24 @@ const AnimeDirector = ({ routeKey }) => {
               ),
             );
           }
-          anime.set(element, {
-            rotateX: 54 - sceneProgress * 54,
-            rotateY: (0.5 - sceneProgress) * 18,
-            scale: 1.14 - sceneProgress * 0.14,
-          });
+        }
+        return [element, sceneProgress];
+      });
+      measured.forEach(([element, sceneProgress]) => {
+        // Off-screen scenes sit at 0 or 1, so they cost nothing.
+        if (lastProgress.get(element) === sceneProgress) return;
+        lastProgress.set(element, sceneProgress);
+        const centred = 0.5 - sceneProgress;
+        if (element.dataset.animeScroll === "story") {
+          element.style.transform =
+            `rotateX(${54 - sceneProgress * 54}deg) rotateY(${centred * 18}deg) ` +
+            `scale(${1.14 - sceneProgress * 0.14})`;
         } else if (element.dataset.animeScroll === "blade") {
-          anime.set(element, {
-            rotateX: 24 - sceneProgress * 48,
-            rotateY: (0.5 - sceneProgress) * 22,
-            rotateZ: (sceneProgress - 0.5) * 34,
-            translateY: (0.5 - sceneProgress) * 92,
-            scale: 1.04 - Math.abs(0.5 - sceneProgress) * 0.18,
-          });
+          element.style.setProperty("--blade-gleam", `${sceneProgress * 100}%`);
+          element.style.transform =
+            `rotateX(${24 - sceneProgress * 48}deg) rotateY(${centred * 22}deg) ` +
+            `rotateZ(${centred * -34}deg) translateY(${centred * 92}px) ` +
+            `scale(${1.04 - Math.abs(centred) * 0.18})`;
         }
       });
     };
@@ -286,8 +293,8 @@ const AnimeDirector = ({ routeKey }) => {
         targets: route.querySelectorAll("[data-anime-pulse]"),
         opacity: [0.72, 1],
         boxShadow: [
-          "0 0 12px 2px rgba(102, 228, 235, 0.22)",
-          "0 0 24px 6px rgba(102, 228, 235, 0.58)",
+          "0 0 12px 2px rgba(238, 48, 61, 0.22)",
+          "0 0 24px 6px rgba(238, 48, 61, 0.58)",
         ],
         duration: 2300,
         direction: "alternate",
