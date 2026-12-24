@@ -1,8 +1,18 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import anime from "animejs";
 
-const AnimeDirector = ({ routeKey }) => {
+// While inactive (the intro is covering the page) nothing is animated, so the
+// page makes its entrance as the intro is cut open rather than unseen behind it.
+const AnimeDirector = ({ routeKey, active = true }) => {
+  const waitedRef = useRef(false);
+
   useEffect(() => {
+    if (!active) {
+      waitedRef.current = true;
+      return undefined;
+    }
+    const revealedByIntro = waitedRef.current;
+    waitedRef.current = false;
     const route = document.querySelector("[data-anime-route]");
     if (!route) return undefined;
 
@@ -23,14 +33,16 @@ const AnimeDirector = ({ routeKey }) => {
     );
 
     if (!reducedMotion) {
-      anime.set(route, { opacity: 0, translateY: 14 });
-      play({
-        targets: route,
-        opacity: [0, 1],
-        translateY: [14, 0],
-        duration: 720,
-        easing: "easeOutExpo",
-      });
+      if (!revealedByIntro) {
+        anime.set(route, { opacity: 0, translateY: 14 });
+        play({
+          targets: route,
+          opacity: [0, 1],
+          translateY: [14, 0],
+          duration: 720,
+          easing: "easeOutExpo",
+        });
+      }
 
       if (introElements.length) {
         anime.set(introElements, { opacity: 0, translateY: 28 });
@@ -354,7 +366,7 @@ const AnimeDirector = ({ routeKey }) => {
       });
       animations.forEach((animation) => animation.pause());
     };
-  }, [routeKey]);
+  }, [routeKey, active]);
 
   return null;
 };

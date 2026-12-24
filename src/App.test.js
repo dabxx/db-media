@@ -39,6 +39,27 @@ test('renders the portfolio story and contact form', () => {
   expect(screen.getByLabelText(/your name/i)).toBeInTheDocument();
 });
 
+test('the logo opens on click and seals again when scrolling up at the top', async () => {
+  window.scrollTo = jest.fn();
+  jest.spyOn(console, 'warn').mockImplementation(() => {});
+  const { container } = render(<App />);
+  const intro = container.querySelector('[data-phase]');
+  expect(intro).toHaveAttribute('data-phase', 'closed');
+  expect(document.documentElement.style.overflow).toBe('hidden');
+
+  // jsdom has no WebGL, so this follows the flat-logo path.
+  await waitFor(() => expect(intro).toHaveAttribute('data-mode', 'flat'));
+  fireEvent.click(screen.getByRole('button', { name: /enter the site/i }));
+  await waitFor(() => expect(intro).toHaveAttribute('data-phase', 'open'));
+  expect(document.documentElement.style.overflow).toBe('');
+
+  fireEvent.wheel(window, { deltaY: 100 });
+  expect(intro).toHaveAttribute('data-phase', 'open');
+  fireEvent.wheel(window, { deltaY: -100 });
+  await waitFor(() => expect(intro).toHaveAttribute('data-phase', 'closed'));
+  expect(intro).toHaveAttribute('data-covered', 'true');
+});
+
 test('selecting a flat root shows the matching scale across the explorer', () => {
   render(<CircleOfFifthsApp />);
 
