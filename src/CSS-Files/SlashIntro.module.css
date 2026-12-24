@@ -1,0 +1,91 @@
+.intro {
+  position: fixed;
+  z-index: 2000;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* 100vw spans the scrollbar, so the canvas keeps its size when that appears. */
+.poster,
+.stage,
+.trigger {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100%;
+}
+
+.poster {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at center, #1a070b, #050406 62%);
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+.intro[data-covered="true"] .poster {
+  opacity: 1;
+}
+
+/* Once the 3D logo has faded in over it, the flat one is no longer needed. */
+.intro[data-mode="scene"] .poster {
+  opacity: 0;
+  transition: opacity 0s 700ms;
+}
+
+/* Matches the size of the 3D logo in createIntroScene.js. */
+.poster svg {
+  height: min(30vh, 35.3vw);
+}
+
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: stage-in 600ms ease-out both;
+}
+
+@keyframes stage-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.trigger {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  outline: none;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Only the logo shows at first; the hint is for anyone still waiting. */
+.hint {
+  position: absolute;
+  right: 0;
+  bottom: 9%;
+  left: 0;
+  color: #b9b1ae;
+  font: 400 13px "DM Mono", monospace;
+  text-align: center;
+  opacity: 0;
+}
+
+.intro[data-phase="closed"] .hint {
+  animation: hint-in 900ms 3.5s ease-out forwards;
+}
+
+.trigger:focus-visible .hint {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+@keyframes hint-in {
+  to {
+    opacity: 1;
+  }
+}

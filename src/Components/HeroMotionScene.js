@@ -1,6 +1,8 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { bendAt, createKatana, CURVATURE, fbm, KATANA } from "./katana/createKatana";
+import { createStudio } from "./katana/createStudio";
+import { introGate } from "./intro/introGate";
 import styles from "../CSS-Files/HeroMotionScene.module.css";
 
 const REST_TILT = -0.4;
@@ -32,44 +34,6 @@ const strikePose = (time) => {
   const t = clamp01((time - 0.86) / (STRIKE_SECONDS - 0.86));
   const settle = (1 - easeInOut(t)) * Math.cos(t * 4.2);
   return { swing: -0.42 * settle, roll: -0.12 * settle, reach: 0.2 * settle };
-};
-
-// A photographic studio, baked into a reflection map: long softboxes in a dark room.
-const createStudio = (renderer) => {
-  const studio = new THREE.Scene();
-  const disposables = [];
-  const room = new THREE.Mesh(
-    new THREE.SphereGeometry(12, 32, 16),
-    new THREE.MeshBasicMaterial({ color: 0x15151a, side: THREE.BackSide }),
-  );
-  studio.add(room);
-  disposables.push(room.geometry, room.material);
-
-  const softbox = (color, intensity, width, height, position) => {
-    const geometry = new THREE.PlaneGeometry(width, height);
-    const material = new THREE.MeshBasicMaterial({
-      color: new THREE.Color(color).multiplyScalar(intensity),
-      side: THREE.DoubleSide,
-    });
-    const mesh = new THREE.Mesh(geometry, material);
-    mesh.position.set(...position);
-    mesh.lookAt(0, 0, 0);
-    studio.add(mesh);
-    disposables.push(geometry, material);
-  };
-  softbox(0xfff4e8, 3.4, 2.6, 11, [-6, 2, 5]);
-  softbox(0xe6eeff, 2.2, 1.2, 10, [2.4, 3, 8]);
-  softbox(0xffffff, 0.8, 6, 3, [0, -1, 9]);
-  softbox(0xff2436, 7, 1.8, 9, [8, 0, 1.5]);
-  softbox(0xdfe8ff, 5, 2, 9, [-5, 1, -7]);
-  softbox(0xff3040, 3, 3, 7, [6, -2, -6]);
-  softbox(0xffffff, 4, 7, 2, [0, 9, 1]);
-
-  const generator = new THREE.PMREMGenerator(renderer);
-  const target = generator.fromScene(studio, 0.015);
-  generator.dispose();
-  disposables.forEach((item) => item.dispose());
-  return target;
 };
 
 const createSprite = (size, sample) => {
@@ -450,8 +414,9 @@ const startScene = async (mount, announce, reportPoints) => {
     draw(delta);
     frameId = window.requestAnimationFrame(loop);
   };
+  let onScreen = typeof IntersectionObserver === "undefined";
   const start = () => {
-    if (frameId !== null || reducedMotion) return;
+    if (frameId !== null || reducedMotion || !onScreen || introGate.isCovered()) return;
     lastTime = null;
     frameId = window.requestAnimationFrame(loop);
   };
@@ -462,15 +427,22 @@ const startScene = async (mount, announce, reportPoints) => {
   const visibilityObserver =
     typeof IntersectionObserver !== "undefined"
       ? new IntersectionObserver(
-          ([entry]) => (entry.isIntersecting ? start() : stop()),
+          ([entry]) => {
+            onScreen = entry.isIntersecting;
+            if (onScreen) start();
+            else stop();
+          },
           { threshold: 0.01 },
         )
       : null;
   if (visibilityObserver) visibilityObserver.observe(mount);
   else start();
+  // Nothing here is visible behind the closed intro, so leave it the whole GPU.
+  const leaveGate = introGate.subscribe((covered) => (covered ? stop() : start()));
 
   return () => {
     stop();
+    leaveGate();
     resizeObserver?.disconnect();
     visibilityObserver?.disconnect();
     window.removeEventListener("resize", resize);
@@ -501,11 +473,15 @@ const HeroMotionScene = ({ onStrike, onTrack }) => {
     if (!mount) return undefined;
     let unmounted = false;
     let cleanup;
-    startScene(
-      mount,
-      (moment) => onStrikeRef.current?.(moment),
-      (points) => onTrackRef.current?.(points),
-    )
+    introGate.whenLoaded()
+      .then(() => {
+        if (unmounted) return undefined;
+        return startScene(
+          mount,
+          (moment) => onStrikeRef.current?.(moment),
+          (points) => onTrackRef.current?.(points),
+        );
+      })
       .then((dispose) => {
         if (unmounted) dispose?.();
         else cleanup = dispose;
